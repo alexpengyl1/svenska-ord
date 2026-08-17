@@ -1,1 +1,114 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Svenska Ord Test</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f6f8fc;margin:0;padding:20px;color:#172033}.wrap{max-width:700px;margin:auto}.card{background:white;border:1px solid #e5e7eb;border-radius:18px;padding:18px;margin-bottom:12px}.word{font-size:28px;font-weight:800}.cn{font-size:18px;margin-top:6px}.small{color:#6b7280;font-size:13px}.btn{margin-top:10px;border:0;background:#2563eb;color:white;padding:10px 14px;border-radius:12px;font-weight:700}h1{font-size:26px}</style></head><body><div class="wrap"><h1>🇸🇪 Svenska Ord 测试页</h1><p class="small">如果你能看到下面这些词，说明 GitHub Pages 本身已经正常。</p><div class="card"><div class="word">invalidiserande</div><div class="cn">严重影响功能的；致残性的</div><button class="btn" onclick="speak('invalidiserande')">🔊 发音</button></div><div class="card"><div class="word">harkling</div><div class="cn">清嗓子；反复清喉</div><button class="btn" onclick="speak('harkling')">🔊 发音</button></div><div class="card"><div class="word">ligger an mot</div><div class="cn">紧邻；贴靠；与……接触</div><button class="btn" onclick="speak('ligger an mot')">🔊 发音</button></div><div class="card"><div class="word">epikondylit</div><div class="cn">肱骨上髁炎</div><button class="btn" onclick="speak('epikondylit')">🔊 发音</button></div><div class="card"><div class="word">auskultation</div><div class="cn">听诊</div><button class="btn" onclick="speak('auskultation')">🔊 发音</button></div></div><script>function speak(t){if(!window.speechSynthesis){alert('当前浏览器不支持语音');return;}var u=new SpeechSynthesisUtterance(t);u.lang='sv-SE';u.rate=.9;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}</script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Svenska Ord</title>
+<style>
+body{margin:0;background:#f5f7fb;color:#172033;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}.wrap{max-width:680px;margin:0 auto;padding:20px 14px 50px}.title{font-size:25px;font-weight:800;margin-bottom:4px}.sub{font-size:13px;color:#6b7280;margin-bottom:16px}.progress{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:11px 13px;margin-bottom:12px}.barbg{height:7px;background:#eef2f7;border-radius:999px;overflow:hidden;margin-top:7px}.bar{height:100%;background:#2563eb;width:4%;transition:width .2s}.card{background:#fff;border:1px solid #e5e7eb;border-radius:22px;padding:20px;box-shadow:0 12px 30px rgba(15,23,42,.07);min-height:450px;display:flex;flex-direction:column;justify-content:space-between}.badge{display:inline-block;background:#eef2ff;color:#4338ca;border-radius:999px;padding:5px 9px;font-size:12px}.wordrow{display:flex;justify-content:center;align-items:center;gap:10px;margin:54px 0 10px}.word{font-size:38px;font-weight:820;text-align:center}.audio{border:0;background:#eff6ff;width:44px;height:44px;border-radius:50%;font-size:20px}.hint{text-align:center;color:#6b7280;font-size:13px}.answer{display:none;border-top:1px solid #e5e7eb;margin-top:20px;padding-top:18px}.answer.show{display:block}.meaning{text-align:center;font-size:22px;font-weight:700;margin-bottom:14px}.example{background:#f8fafc;border:1px solid #e5e7eb;border-radius:15px;padding:13px;line-height:1.55}.exampletop{display:flex;gap:8px;align-items:flex-start}.exaudiobtn{border:0;background:#eff6ff;border-radius:50%;width:32px;height:32px;flex:0 0 32px}.cn{color:#6b7280;margin-top:7px}.full{width:100%;border:0;border-radius:14px;padding:14px;font-weight:750;font-size:16px}.showbtn{background:#2563eb;color:#fff}.grades{display:none;grid-template-columns:repeat(3,1fr);gap:8px}.grades.show{display:grid}.again{background:#ef4444;color:#fff}.hard{background:#f59e0b;color:#fff}.good{background:#10b981;color:#fff}.done{text-align:center;padding:70px 10px}.done h2{font-size:24px}.restart{background:#2563eb;color:#fff;border:0;border-radius:14px;padding:12px 18px;font-weight:700}.small{font-size:12px;color:#6b7280;text-align:center;margin-top:14px}@media(max-width:520px){.word{font-size:32px}.card{min-height:420px;padding:17px}.wordrow{margin-top:46px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="title">🇸🇪 Svenska Ord</div>
+  <div class="sub">单词发音 + 例句发音 + 评分后自动下一词</div>
+  <div class="progress">
+    <div><span id="counter">1 / 10</span></div>
+    <div class="barbg"><div id="bar" class="bar"></div></div>
+  </div>
+
+  <div id="card" class="card">
+    <div>
+      <span id="category" class="badge">临床描述</span>
+      <div class="wordrow">
+        <div id="word" class="word">invalidiserande</div>
+        <button id="wordAudio" type="button" class="audio">🔊</button>
+      </div>
+      <div id="hint" class="hint">先想一下意思，再显示答案</div>
+      <div id="answer" class="answer">
+        <div id="meaning" class="meaning">严重影响功能的；致残性的</div>
+        <div class="example">
+          <div class="exampletop">
+            <button id="exampleAudio" type="button" class="exaudiobtn">🔊</button>
+            <div id="exampleSv">Patienten har invalidiserande smärta.</div>
+          </div>
+          <div id="exampleCn" class="cn">患者有严重影响日常功能的疼痛。</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <button id="showAnswer" type="button" class="full showbtn">显示答案</button>
+      <div id="grades" class="grades">
+        <button id="againBtn" type="button" class="full again">❌ 不会</button>
+        <button id="hardBtn" type="button" class="full hard">😐 模糊</button>
+        <button id="goodBtn" type="button" class="full good">✅ 会</button>
+      </div>
+    </div>
+  </div>
+  <div class="small">点击“不 会 / 模糊 / 会”后会自动进入下一个词。</div>
+</div>
+<script>
+var deck = [
+ {w:'invalidiserande',c:'临床描述',m:'严重影响功能的；致残性的',sv:'Patienten har invalidiserande smärta.',cn:'患者有严重影响日常功能的疼痛。'},
+ {w:'harkling',c:'耳鼻喉',m:'清嗓子；反复清喉',sv:'Patienten besväras av ständig harkling.',cn:'患者受到持续清嗓的困扰。'},
+ {w:'ligger an mot',c:'临床表达',m:'紧邻；贴靠；与……接触',sv:'Förändringen ligger an mot kärlet.',cn:'该病变紧邻血管。'},
+ {w:'epikondylit',c:'骨科',m:'肱骨上髁炎',sv:'Smärtan kan bero på lateral epikondylit.',cn:'这种疼痛可能由外侧肱骨上髁炎引起。'},
+ {w:'auskultation',c:'临床检查',m:'听诊',sv:'Auskultation av hjärta och lungor ingår i undersökningen.',cn:'检查包括心肺听诊。'},
+ {w:'trokanterit',c:'骨科',m:'大转子区疼痛；大转子滑囊相关炎症',sv:'Patienten är palpationsöm över trokanter major.',cn:'患者在股骨大转子处有触痛。'},
+ {w:'plantarfasciit',c:'骨科',m:'足底筋膜炎',sv:'Plantarfasciit ger ofta hälsmärta på morgonen.',cn:'足底筋膜炎常在早晨引起足跟痛。'},
+ {w:'struphuvudet',c:'耳鼻喉',m:'喉；喉头',sv:'Struphuvudet undersöks med laryngoskopi.',cn:'喉部可通过喉镜检查。'},
+ {w:'krupp',c:'儿科 / 耳鼻喉',m:'哮吼',sv:'Barnet har skällhosta och misstänkt krupp.',cn:'孩子出现犬吠样咳嗽，考虑哮吼。'},
+ {w:'buller',c:'耳科',m:'噪声；噪音',sv:'Långvarig exponering för buller kan skada hörseln.',cn:'长期暴露于噪声可能损伤听力。'}
+];
+var index = 0;
+var ratings = [];
+function byId(id){return document.getElementById(id);}
+function speak(text){
+  if(!window.speechSynthesis){alert('当前浏览器不支持语音朗读。');return;}
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'sv-SE';
+  u.rate = 0.9;
+  window.speechSynthesis.speak(u);
+}
+function render(){
+  if(index >= deck.length){
+    byId('card').innerHTML = '<div class="done"><h2>✅ 这一轮完成</h2><p>你已经复习了 '+deck.length+' 个词。</p><button id="restartBtn" type="button" class="restart">重新开始</button></div>';
+    byId('counter').textContent = deck.length+' / '+deck.length;
+    byId('bar').style.width = '100%';
+    byId('restartBtn').addEventListener('click',function(){index=0;ratings=[];location.reload();});
+    return;
+  }
+  var x=deck[index];
+  byId('counter').textContent=(index+1)+' / '+deck.length;
+  byId('bar').style.width=(((index+1)/deck.length)*100)+'%';
+  byId('category').textContent=x.c;
+  byId('word').textContent=x.w;
+  byId('meaning').textContent=x.m;
+  byId('exampleSv').textContent=x.sv;
+  byId('exampleCn').textContent=x.cn;
+  byId('answer').className='answer';
+  byId('grades').className='grades';
+  byId('showAnswer').style.display='block';
+  byId('hint').style.display='block';
+}
+function nextWithRating(r){
+  ratings.push({word:deck[index].w,rating:r});
+  index=index+1;
+  render();
+}
+byId('showAnswer').addEventListener('click',function(){
+  byId('answer').className='answer show';
+  byId('grades').className='grades show';
+  byId('showAnswer').style.display='none';
+  byId('hint').style.display='none';
+});
+byId('wordAudio').addEventListener('click',function(){speak(deck[index].w);});
+byId('exampleAudio').addEventListener('click',function(){speak(deck[index].sv);});
+byId('againBtn').addEventListener('click',function(){nextWithRating('again');});
+byId('hardBtn').addEventListener('click',function(){nextWithRating('hard');});
+byId('goodBtn').addEventListener('click',function(){nextWithRating('good');});
+render();
+</script>
+</body>
+</html>
