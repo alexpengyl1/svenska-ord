@@ -1,0 +1,13 @@
+{
+  "name": "Svenska Ord",
+  "short_name": "Svenska Ord",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#f7f8fb",
+  "description": "瑞典语背单词与间隔复习工具",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
